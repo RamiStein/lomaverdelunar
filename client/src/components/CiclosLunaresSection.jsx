@@ -23,11 +23,11 @@ export default function CiclosLunaresSection({ config, onOpenInscripcion, onGoTo
   const energiaHoy = getEnergiaDelDia(config);
   const proximasLunas = config?.proximasLunas || [];
   const lunaActiva = proximasLunas[0] || {
-    lunaActiva: config?.lunaActiva || 'Luna Tauro',
+    lunaActiva: config?.lunaActiva || 'Luna Géminis',
     signo: config?.signo || 'Tauro',
     simboloZodiacal: config?.simboloZodiacal || '♉',
     elemento: config?.elemento || 'Tierra Fija 🌿🐂',
-    fechaEventoTexto: config?.fechaEventoTexto || '8 DE NOVIEMBRE',
+    fechaEventoTexto: config?.fechaEventoTexto || '5 DE DICIEMBRE',
     diaSemanaTexto: config?.diaSemanaTexto || 'DOMINGO',
     horarioTexto: config?.horarioTexto || 'DE 12 A 18 HS',
     lugarTexto: config?.lugarTexto || 'Plaza La Misión y Nigromante • Loma Verde',

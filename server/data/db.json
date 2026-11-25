@@ -1,16 +1,16 @@
 {
   "config": {
-    "lunaActiva": "Luna Tauro",
+    "lunaActiva": "Luna Géminis",
     "nombreEvento": "Encuentro Vecinal",
-    "subtitulo": "Luna Llena en Tauro ♉",
-    "signo": "Tauro",
+    "subtitulo": "Luna Llena en Géminis ♊",
+    "signo": "Géminis",
     "simboloZodiacal": "♉",
     "elemento": "Tierra Fija 🌿🐂",
     "regente": "Venus 🌸",
-    "fechaEvento": "Domingo 8 de Noviembre • 12 a 18 hs",
-    "fechaEventoTexto": "8 DE NOVIEMBRE",
-    "diaSemanaTexto": "DOMINGO",
-    "horarioTexto": "DE 12 A 18 HS",
+    "fechaEvento": "2026-12-05",
+    "fechaEventoTexto": "5 DE DICIEMBRE",
+    "diaSemanaTexto": "SÁBADO",
+    "horarioTexto": "DE 16 A 21 HS",
     "horarioArmadoTexto": "Armado feriantes: 11 a 12 hs",
     "horarioPublicoTexto": "12 a 18 hs",
     "motto": "Celebrando la abundancia de la tierra, la soberanía alimentaria, el enraizamiento y el goce consciente.",
@@ -40,7 +40,9 @@
       "webhookUrl": "",
       "userName": "@lomaverdelunar",
       "lastPublishedAt": null
-    }
+    },
+    "flyerUrl": "/flyer-geminis.jpg",
+    "fondoUrl": "/flyer-geminis.jpg"
   },
   "noticias": [
     {

@@ -527,7 +527,7 @@ export default function SumateLandingView({ config, initialTipo = '', onSuccess,
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">
           <div className="bg-stone-900/80 border border-stone-700/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-stone-200 backdrop-blur-xs">
             <Calendar className="w-3.5 h-3.5 text-amber-400" />
-            <span>{config?.fechaEventoTexto || 'DOMINGO 8 DE NOVIEMBRE'}</span>
+            <span>{config?.fechaEventoTexto || 'SÁBADO 5 DE DICIEMBRE'}</span>
           </div>
           <div className="bg-stone-900/80 border border-stone-700/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-stone-200 backdrop-blur-xs">
             <Clock className="w-3.5 h-3.5 text-amber-400" />

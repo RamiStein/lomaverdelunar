@@ -35,21 +35,21 @@ export default function App() {
 
   // App Data
   const [config, setConfig] = useState({
-    lunaActiva: "Luna Tauro",
-    subtitulo: "Luna Llena en Tauro ♉",
-    signo: "Tauro",
-    simboloZodiacal: "♉",
-    elemento: "Tierra Fija 🌿🐂",
-    regente: "Venus 🌸",
-    fechaEvento: "Domingo 8 de Noviembre • 12 a 18 hs",
-    fechaEventoTexto: "8 DE NOVIEMBRE",
-    diaSemanaTexto: "DOMINGO",
-    horarioTexto: "DE 12 A 18 HS",
-    horarioArmadoTexto: "Armado feriantes: 11 a 12 hs",
-    horarioPublicoTexto: "12 a 18 hs",
+    lunaActiva: "Luna Géminis",
+    subtitulo: "Luna Llena en Géminis ♊",
+    signo: "Géminis",
+    simboloZodiacal: "♊",
+    elemento: "Aire Mutable 🍃",
+    regente: "Mercurio 📜✨",
+    fechaEvento: "Sábado 5 de Diciembre • 16 a 21 hs",
+    fechaEventoTexto: "5 DE DICIEMBRE",
+    diaSemanaTexto: "SÁBADO",
+    horarioTexto: "DE 16 A 21 HS",
+    horarioArmadoTexto: "Armado feriantes: 14:30 a 16 hs",
+    horarioPublicoTexto: "16 a 21 hs",
     lugarTexto: "Plaza La Misión y Nigromante • Loma Verde",
-    motto: "Celebrando la abundancia de la tierra, la soberanía alimentaria, el enraizamiento y el goce consciente.",
-    lema: "Celebrando la abundancia de la tierra, la soberanía alimentaria, el enraizamiento y el goce consciente.",
+    motto: "Convocatoria abierta para artistas y feriantes: palabras que unen, curiosidad compartida, arte y saberes en movimiento.",
+    lema: "Palabras que unen, curiosidad compartida, arte y saberes en movimiento.",
     mistica: "La Luna Llena en Tauro nos enraíza en la belleza y fertilidad de la tierra. Momento de honrar los frutos de la huerta, las manos hacedoras, la economía fraterna y el cuidado paciente de lo que amamos. Conectamos con el valor genuino de la materia viva y la reciprocidad comunitaria. ♉🌿🐂🌾"
   });
   const [noticias, setNoticias] = useState([]);

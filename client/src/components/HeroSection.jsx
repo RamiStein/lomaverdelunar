@@ -259,7 +259,7 @@ export default function HeroSection({ config, noticias, setActiveTab, openTroque
 
           {/* FECHA DEL EVENTO */}
           <div className="font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-loma-green tracking-tight my-1 uppercase">
-            {config?.fechaEventoTexto || '8 DE NOVIEMBRE'}
+            {config?.fechaEventoTexto || '5 DE DICIEMBRE'}
           </div>
 
           {/* HORARIO */}
@@ -553,19 +553,19 @@ export default function HeroSection({ config, noticias, setActiveTab, openTroque
 
             <div className="rounded-2xl overflow-hidden shadow-md border border-gray-200">
               <img 
-                src="/fondo-loma-verde.jpg" 
-                alt="Flyer Oficial Luna Llena en Tauro" 
+                src={config?.flyerUrl || "/flyer-geminis.jpg"} 
+                alt="Flyer Oficial Luna Llena en Géminis" 
                 className="w-full h-auto object-contain max-h-[70vh] mx-auto"
               />
             </div>
 
             <div className="mt-4 flex justify-between items-center gap-2">
               <span className="text-xs text-gray-500">
-                {config?.diaSemanaTexto || 'Domingo'} {config?.fechaEventoTexto || '8 de Noviembre'} • {config?.horarioTexto || 'De 12 a 18 hs (Armado: 11 a 12 hs)'}
+                {config?.diaSemanaTexto || 'Domingo'} {config?.fechaEventoTexto || '5 de Diciembre'} • {config?.horarioTexto || 'De 16 a 21 hs (Armado: 14:30 a 16 hs)'}
               </span>
               <a 
-                href="/fondo-loma-verde.jpg" 
-                download="Flyer_Loma_Verde_Luna_Tauro.jpg"
+                href={config?.flyerUrl || "/flyer-geminis.jpg"} 
+                download="Flyer_Loma_Verde_Luna_Geminis.jpg"
                 className="bg-loma-green hover:bg-loma-wood text-white px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow transition-all"
               >
                 <Download className="w-4 h-4" />
