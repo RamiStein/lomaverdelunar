@@ -45,7 +45,7 @@ export default function App() {
     fechaEventoTexto: "5 DE DICIEMBRE",
     diaSemanaTexto: "SÁBADO",
     horarioTexto: "DE 16 A 21 HS",
-    horarioArmadoTexto: "Armado feriantes: 14:30 a 16 hs",
+    horarioArmadoTexto: "Armado feriantes: 15 hs",
     horarioPublicoTexto: "16 a 21 hs",
     lugarTexto: "Plaza La Misión y Nigromante • Loma Verde",
     motto: "Convocatoria abierta para artistas y feriantes: palabras que unen, curiosidad compartida, arte y saberes en movimiento.",

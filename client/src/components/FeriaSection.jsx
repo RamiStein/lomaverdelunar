@@ -51,7 +51,7 @@ export default function FeriaSection({ config, directorio, onOpenInscripcion, on
           </span>
           <span className="bg-amber-100 text-amber-950 border border-amber-300 font-extrabold text-[11px] uppercase px-3 py-1 rounded-full tracking-wider inline-flex items-center gap-1.5 shadow-2xs">
             <span>⏰</span>
-            <span>Feria: 12 a 18 hs • Armado feriantes: 11 a 12 hs</span>
+            <span>Feria: {config?.horarioPublicoTexto || "16 a 21 hs"} • {config?.horarioArmadoTexto || "Armado feriantes: 15 hs"}</span>
           </span>
         </div>
         <h2 className="font-serif text-3xl sm:text-4xl text-loma-green font-bold uppercase tracking-tight">

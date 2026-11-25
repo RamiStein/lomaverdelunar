@@ -531,11 +531,11 @@ export default function SumateLandingView({ config, initialTipo = '', onSuccess,
           </div>
           <div className="bg-stone-900/80 border border-stone-700/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-stone-200 backdrop-blur-xs">
             <Clock className="w-3.5 h-3.5 text-amber-400" />
-            <span>{config?.horarioTexto || 'DE 12 A 18 HS'}</span>
+            <span>{config?.horarioTexto || 'DE 16 A 21 HS'}</span>
           </div>
           <div className="bg-amber-950/80 border border-amber-600/60 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-amber-200 backdrop-blur-xs">
             <span>🎪</span>
-            <span>Armado feriantes: 11 a 12 hs</span>
+            <span>{config?.horarioArmadoTexto || "Armado feriantes: 15 hs"}</span>
           </div>
           <div className="bg-stone-900/80 border border-stone-700/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-stone-200 backdrop-blur-xs">
             <MapPin className="w-3.5 h-3.5 text-amber-400" />

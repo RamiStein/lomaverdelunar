@@ -272,7 +272,7 @@ export default function HeroSection({ config, noticias, setActiveTab, openTroque
           {/* HORARIOS DETALLADOS FERIANTES & PÚBLICO */}
           <div className="inline-flex items-center gap-1.5 bg-amber-100/95 text-amber-950 border border-amber-300/80 px-3.5 py-1 rounded-full text-xs font-bold mb-4 shadow-2xs">
             <span>🎪</span>
-            <span>Armado feriantes: 11 a 12 hs • Feria: 12 a 18 hs</span>
+            <span>{config?.horarioArmadoTexto || "Armado feriantes: 15 hs"} • Feria: {config?.horarioPublicoTexto || "16 a 21 hs"}</span>
           </div>
 
           {/* PLACA VERDE DE UBICACIÓN */}
@@ -561,7 +561,7 @@ export default function HeroSection({ config, noticias, setActiveTab, openTroque
 
             <div className="mt-4 flex justify-between items-center gap-2">
               <span className="text-xs text-gray-500">
-                {config?.diaSemanaTexto || 'Domingo'} {config?.fechaEventoTexto || '5 de Diciembre'} • {config?.horarioTexto || 'De 16 a 21 hs (Armado: 14:30 a 16 hs)'}
+                {config?.diaSemanaTexto || 'Domingo'} {config?.fechaEventoTexto || '5 de Diciembre'} • {config?.horarioTexto || 'De 16 a 21 hs (Armado: 15 hs)'}
               </span>
               <a 
                 href={config?.flyerUrl || "/flyer-geminis.jpg"} 
