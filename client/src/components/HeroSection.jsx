@@ -109,7 +109,8 @@ export default function HeroSection({ config, noticias, setActiveTab, openTroque
                 Sol en {energiaHoy.sol.signo} {energiaHoy.sol.simbolo} • Luna en {energiaHoy.luna.signo} {energiaHoy.luna.simbolo} • {energiaHoy.maya.kinNombre} {energiaHoy.maya.selloIcono || '✨'}
               </h3>
               <p className="text-[11px] sm:text-xs text-stone-900/80 line-clamp-1 font-medium">
-                {energiaHoy.maya.ondaEncantada} • {energiaHoy.maya.selloPoder}.
+                {energiaHoy.maya.ondaEncantada}
+                {energiaHoy.psicrono?.disponible ? ` • Psicrono: Kin ${energiaHoy.psicrono.kinNumero} (${energiaHoy.psicrono.kinNombre})` : ` • ${energiaHoy.maya.selloPoder}.`}
               </p>
             </div>
           </div>

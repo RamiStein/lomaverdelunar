@@ -23,14 +23,118 @@ import {
   UserCheck,
   Zap,
   Radio,
-  Globe
+  Globe,
+  Brain,
+  Grid3X3,
+  Orbit,
+  Calendar
 } from 'lucide-react';
 import { 
   getEnergiaDelDia, 
   generarMensajeWhatsAppEnergia, 
   getKinDataByNumber, 
-  CASTILLOS 
+  CASTILLOS,
+  PORTALES_GAP
 } from '../utils/energiaCalc';
+
+const PORTALES_GAP_SET = new Set(PORTALES_GAP);
+
+function TzolkinMiniMatrix({ kinDiario, kinPsicrono, selectedKin, onSelectKin }) {
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between text-[10px] font-mono text-indigo-200/90 px-0.5">
+        <span className="uppercase tracking-wider font-bold flex items-center gap-1.5">
+          <Grid3X3 className="w-3.5 h-3.5 text-violet-300" />
+          Matriz Tzolkin (13 × 20 = 260 Kines)
+        </span>
+        <span className="text-indigo-300/80">Col. 1 → 13</span>
+      </div>
+
+      {/* Números de columnas 1..13 */}
+      <div
+        className="grid gap-0.5 text-center text-[9px] font-mono text-indigo-300/70"
+        style={{ gridTemplateColumns: 'repeat(13, minmax(0, 1fr))' }}
+      >
+        {Array.from({ length: 13 }).map((_, colIdx) => (
+          <div key={colIdx} className={colIdx === 6 ? 'text-amber-300 font-black' : ''}>
+            {colIdx + 1}
+          </div>
+        ))}
+      </div>
+
+      {/* Matriz 20 filas x 13 columnas */}
+      <div
+        className="grid gap-0.5 p-1.5 rounded-2xl bg-slate-950/70 border border-indigo-400/25 shadow-inner"
+        style={{ gridTemplateColumns: 'repeat(13, minmax(0, 1fr))' }}
+      >
+        {Array.from({ length: 20 }).map((_, rowIdx) =>
+          Array.from({ length: 13 }).map((__, colIdx) => {
+            const kinNum = colIdx * 20 + rowIdx + 1;
+            const isPsicrono = kinPsicrono === kinNum;
+            const isDiario = kinDiario === kinNum;
+            const isSelected = selectedKin === kinNum;
+            const isGap = PORTALES_GAP_SET.has(kinNum);
+            const isColumnaMistica = colIdx === 6;
+
+            let cellClass = 'bg-white/10 hover:bg-white/25 text-indigo-200/70';
+            if (isColumnaMistica) {
+              cellClass = 'bg-indigo-500/20 hover:bg-indigo-400/35 text-indigo-200/80';
+            }
+            if (isGap) {
+              cellClass = 'bg-emerald-500/70 hover:bg-emerald-400 text-emerald-950 font-bold';
+            }
+            if (isDiario && isPsicrono) {
+              cellClass = 'bg-gradient-to-tr from-violet-500 via-fuchsia-400 to-amber-300 text-stone-950 font-black ring-2 ring-white scale-110 z-20 shadow-md';
+            } else if (isPsicrono) {
+              cellClass = 'bg-violet-500 hover:bg-violet-400 text-white font-black ring-2 ring-violet-200 scale-110 z-20 shadow-md';
+            } else if (isDiario) {
+              cellClass = 'bg-amber-400 hover:bg-amber-300 text-stone-950 font-black ring-2 ring-amber-200 scale-105 z-10 shadow-sm';
+            }
+            if (isSelected && !isPsicrono && !isDiario) {
+              cellClass += ' ring-1 ring-white';
+            }
+
+            const titleParts = [`Kin ${kinNum} (Col ${colIdx + 1}, Fila ${rowIdx + 1})`];
+            if (isPsicrono) titleParts.push('PSICRONO DE HOY');
+            if (isDiario) titleParts.push('KIN DIARIO DE HOY');
+            if (isGap) titleParts.push('Portal GAP');
+
+            return (
+              <button
+                key={kinNum}
+                type="button"
+                onClick={() => onSelectKin && onSelectKin(kinNum)}
+                title={titleParts.join(' • ')}
+                className={`h-3.5 sm:h-4 rounded-[3px] text-[7px] sm:text-[8px] leading-none flex items-center justify-center transition-all cursor-pointer ${cellClass}`}
+              >
+                {isPsicrono ? 'Ψ' : isDiario ? '★' : ''}
+              </button>
+            );
+          })
+        )}
+      </div>
+
+      {/* Leyenda */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-indigo-200/90 pt-0.5">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-1">
+            <span className="w-3 h-3 rounded-xs bg-violet-500 ring-1 ring-violet-200 inline-flex items-center justify-center text-[8px] font-black text-white">Ψ</span>
+            <span>Psicrono ({kinPsicrono || '—'})</span>
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="w-3 h-3 rounded-xs bg-amber-400 ring-1 ring-amber-200 inline-flex items-center justify-center text-[8px] font-black text-stone-950">★</span>
+            <span>Kin Hoy ({kinDiario})</span>
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="w-3 h-3 rounded-xs bg-emerald-500/80 inline-block" />
+            <span>52 Portales GAP</span>
+          </span>
+        </div>
+        <span className="text-[9px] text-indigo-300/75 italic">Tocá cualquier celda para ver su Oráculo</span>
+      </div>
+    </div>
+  );
+}
 
 function MayaToneGlyph({ tono, className = "", dark = false }) {
   const num = parseInt(tono, 10) || 1;
@@ -126,6 +230,14 @@ export default function EnergiaDelDiaSection({ config, onGoToInscripcion, onGoTo
   const [mostrarOraculoDetalle, setMostrarOraculoDetalle] = useState(false);
   const [activeTabDetalle, setActiveTabDetalle] = useState('todo'); // 'todo', 'astrologia', 'maya', 'barrio'
   const [mostrarReferencias, setMostrarReferencias] = useState(false);
+  const [mostrarGuiaPsicrono, setMostrarGuiaPsicrono] = useState(false);
+
+  const psicrono = energia?.psicrono;
+  const verOraculoDeKin = (kinNum) => {
+    setSelectedKinNumero(kinNum);
+    const el = document.getElementById('oraculo-quinta-fuerza');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const handleShare = async () => {
     const textoWa = generarMensajeWhatsAppEnergia(energia);
@@ -135,7 +247,7 @@ export default function EnergiaDelDiaSection({ config, onGoToInscripcion, onGoTo
       try {
         await navigator.share({
           title: `Energía de Hoy • ${energia.sol.signo} - ${energia.luna.signo} • Kin ${energia.maya.kinNombre}`,
-          text: `Sol en ${energia.sol.signo}, Luna en ${energia.luna.signo}. Kin Maya: ${energia.maya.kinNombre} (${energia.maya.ondaEncantada}). Sintonía comunitaria en Loma Verde:`,
+          text: `Sol en ${energia.sol.signo}, Luna en ${energia.luna.signo}. Kin Maya: ${energia.maya.kinNombre} (${energia.maya.ondaEncantada}).${psicrono?.disponible ? ` Psicrono del Tzolkin: Kin ${psicrono.kinNumero} ${psicrono.kinNombre} (${psicrono.fecha13Lunas.codigoCorto}).` : ''} Sintonía comunitaria en Loma Verde:`,
           url: urlCompartir
         });
         return;
@@ -187,8 +299,29 @@ export default function EnergiaDelDiaSection({ config, onGoToInscripcion, onGoTo
           {energia.fechaTexto}
         </p>
 
+        {psicrono?.fecha13Lunas && (
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                const el = document.getElementById('psicrono-tzolkin');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border border-indigo-300/80 px-3.5 py-1 rounded-full text-xs font-bold shadow-2xs transition-colors cursor-pointer"
+            >
+              <span>{psicrono.fecha13Lunas.lunaIcono || '🌙'}</span>
+              <span>{psicrono.fecha13Lunas.etiqueta}</span>
+              {psicrono.disponible && (
+                <span className="ml-1 bg-violet-700 text-white text-[10px] font-black px-2 py-0.5 rounded-full">
+                  Ψ Kin {psicrono.kinNumero}
+                </span>
+              )}
+            </button>
+          </div>
+        )}
+
         <p className="text-stone-700 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed font-medium">
-          El cosmos y la tierra laten en sincronía. Conectamos con el tránsito del <strong className="text-stone-950">Sol</strong>, la emoción de la <strong className="text-stone-950">Luna</strong> y el oráculo del <strong className="text-stone-950">Sincronario Maya Tzolkin</strong> para habitar Loma Verde en armonía comunitaria.
+          El cosmos y la tierra laten en sincronía. Conectamos con el tránsito del <strong className="text-stone-950">Sol</strong>, la emoción de la <strong className="text-stone-950">Luna</strong>, el <strong className="text-stone-950">Sincronario Maya Tzolkin</strong> y su <strong className="text-indigo-950">Psicrono del Banco Psi</strong> para habitar Loma Verde en armonía comunitaria.
         </p>
 
         {/* Botones rápidos de interacción */}
@@ -356,6 +489,21 @@ export default function EnergiaDelDiaSection({ config, onGoToInscripcion, onGoTo
                 <span className="text-stone-500 font-semibold">Poder:</span>
                 <span className="font-bold text-emerald-900">{energia.maya.selloPoder}</span>
               </div>
+              {psicrono?.disponible && (
+                <div className="flex items-center justify-between py-1 border-b border-emerald-100">
+                  <span className="text-stone-500 font-semibold">Psicrono (Banco Psi):</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById('psicrono-tzolkin');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="font-bold text-violet-800 hover:text-violet-950 underline decoration-violet-300 underline-offset-2 cursor-pointer text-right"
+                  >
+                    Ψ Kin {psicrono.kinNumero} • {psicrono.kinNombre}
+                  </button>
+                </div>
+              )}
             </div>
 
             <div className="bg-emerald-100/60 p-3 rounded-xl border border-emerald-200/80">
@@ -377,9 +525,208 @@ export default function EnergiaDelDiaSection({ config, onGoToInscripcion, onGoTo
       </div>
 
       {/* ========================================================================= */}
-      {/* 3. SINCRONARIO MAYA 13:20 • CASTILLO, ONDA ENCANTADA Y QUINTA FUERZA       */}
+      {/* 3. SINCRONARIO MAYA 13:20 • PSICRONO, CASTILLO, ONDA Y QUINTA FUERZA      */}
       {/* ========================================================================= */}
       <section className="space-y-6">
+
+        {/* 3.0 PSICRONO DEL TZOLKIN • BANCO PSI DE LA NOÓSFERA */}
+        {psicrono && (
+          <div
+            id="psicrono-tzolkin"
+            className="relative overflow-hidden bg-gradient-to-br from-indigo-950 via-slate-900 to-violet-950 text-white p-6 sm:p-8 rounded-3xl border-2 border-violet-400/70 shadow-xl space-y-6"
+          >
+            {/* Resplandor decorativo */}
+            <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-violet-500/20 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
+
+            {/* Encabezado */}
+            <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-2xl bg-violet-500/25 border border-violet-300/40 text-violet-200 flex items-center justify-center shadow-inner flex-shrink-0">
+                  <Brain className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-violet-300 block">
+                    Unidad Psi Crono (UPC) • Banco Psi Planetario 13:20
+                  </span>
+                  <h3 className="font-serif text-2xl sm:text-3xl font-black text-white tracking-tight">
+                    Psicrono del Tzolkin
+                  </h3>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {psicrono.fecha13Lunas && (
+                  <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/20 text-indigo-100 text-xs font-mono font-bold px-3 py-1.5 rounded-full">
+                    <Calendar className="w-3.5 h-3.5 text-violet-300" />
+                    <span>13 Lunas: {psicrono.fecha13Lunas.codigoCorto}</span>
+                  </span>
+                )}
+                {psicrono.disponible && (
+                  <span className={`text-xs font-black px-3 py-1.5 rounded-full border ${
+                    psicrono.esPortalGAP
+                      ? 'bg-emerald-500/25 text-emerald-200 border-emerald-400/50'
+                      : 'bg-violet-500/25 text-violet-200 border-violet-400/40'
+                  }`}>
+                    {psicrono.esPortalGAP ? `✨ ${psicrono.tipoUnidad}` : 'Ψ Unidad Diaria (1 día)'}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {psicrono.disponible && psicrono.kin ? (
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                {/* COLUMNA IZQUIERDA: IDENTIDAD DEL PSICRONO */}
+                <div className="lg:col-span-7 space-y-5">
+                  
+                  {/* Tarjeta Central del Kin Psicrono */}
+                  <div className="bg-white/10 backdrop-blur-xs rounded-2xl p-5 border border-violet-300/30 flex flex-col sm:flex-row items-center sm:items-start gap-5">
+                    <div className="flex flex-col items-center justify-center bg-slate-950/70 border-2 border-violet-400/60 rounded-2xl p-4 min-w-[112px] shadow-lg space-y-1.5">
+                      <span className="text-[10px] font-mono font-black uppercase tracking-widest text-violet-300">
+                        Kin {psicrono.kinNumero}
+                      </span>
+                      <MayaToneGlyph tono={psicrono.kin.tonoNumero} dark={true} />
+                      <div className="text-4xl filter drop-shadow-md pt-0.5">
+                        {psicrono.selloIcono}
+                      </div>
+                    </div>
+
+                    <div className="space-y-2 text-center sm:text-left flex-1">
+                      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                        <span className="text-[10px] font-black uppercase tracking-widest bg-violet-500 text-white px-2.5 py-0.5 rounded-full">
+                          Ψ Psicrono de Hoy
+                        </span>
+                        <span className="text-[11px] font-mono text-indigo-200">
+                          Columna {psicrono.columnaTzolkin} • Fila {psicrono.filaTzolkin}
+                        </span>
+                      </div>
+
+                      <h4 className="font-serif text-2xl sm:text-3xl font-black text-amber-200 leading-tight">
+                        {psicrono.kinNombre}
+                      </h4>
+
+                      <p className="text-xs text-indigo-100/90 font-medium">
+                        {psicrono.kin.selloNombre} • {psicrono.kin.tonoNombre} • {psicrono.kin.ondaEncantada}
+                      </p>
+
+                      <p className="text-xs text-stone-300 leading-relaxed pt-1">
+                        {psicrono.resumenNoosfera}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Coordenada del Sincronario de las 13 Lunas (28 días) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div className="bg-slate-950/50 border border-white/10 rounded-2xl p-3.5 space-y-1">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-violet-300 block">
+                        Luna Activa (13 Lunas)
+                      </span>
+                      <div className="font-serif font-bold text-white text-sm flex items-center gap-1.5">
+                        <span>{psicrono.fecha13Lunas.lunaIcono}</span>
+                        <span>{psicrono.fecha13Lunas.lunaNombre}</span>
+                      </div>
+                      <span className="text-[11px] text-indigo-200/80 block">
+                        Tótem: {psicrono.fecha13Lunas.lunaTotem} • {psicrono.fecha13Lunas.lunaPoder}
+                      </span>
+                    </div>
+
+                    <div className="bg-slate-950/50 border border-white/10 rounded-2xl p-3.5 space-y-1">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-violet-300 block">
+                        Día & Plasma Radial
+                      </span>
+                      <div className="font-serif font-bold text-white text-sm">
+                        Día {psicrono.fecha13Lunas.dia} de 28 • {psicrono.fecha13Lunas.plasma.nombre}
+                      </div>
+                      <span className="text-[11px] text-indigo-200/80 block">
+                        Chakra {psicrono.fecha13Lunas.plasma.chakra} • {psicrono.fecha13Lunas.plasma.accion}
+                      </span>
+                    </div>
+
+                    <div className="bg-slate-950/50 border border-white/10 rounded-2xl p-3.5 space-y-1">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-violet-300 block">
+                        Héptada & Rango
+                      </span>
+                      <div className="font-serif font-bold text-white text-sm">
+                        Héptada {psicrono.fecha13Lunas.heptada.color}
+                      </div>
+                      <span className="text-[11px] text-indigo-200/80 block">
+                        {psicrono.rangoDiasLuna} • Par: Kin {psicrono.parSimetrico.kinNumero} {psicrono.parSimetrico.icono}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Afirmación del Psicrono + Acciones */}
+                  <div className="bg-violet-950/60 border border-violet-400/30 rounded-2xl p-4 space-y-3">
+                    <div className="flex items-start gap-2.5">
+                      <Orbit className="w-4 h-4 text-violet-300 shrink-0 mt-0.5" />
+                      <p className="font-serif italic text-xs sm:text-sm text-violet-100 leading-relaxed whitespace-pre-line">
+                        "{psicrono.kin.afirmacion}"
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => verOraculoDeKin(psicrono.kinNumero)}
+                        className="bg-violet-500 hover:bg-violet-400 text-white font-black text-xs px-4 py-2 rounded-xl shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Explorar Oráculo 5ta Fuerza del Psicrono (Kin {psicrono.kinNumero})</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setMostrarGuiaPsicrono(!mostrarGuiaPsicrono)}
+                        className="bg-white/10 hover:bg-white/20 text-indigo-100 border border-white/15 font-bold text-xs px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <HelpCircle className="w-3.5 h-3.5 text-violet-300" />
+                        <span>{mostrarGuiaPsicrono ? 'Ocultar explicación' : '¿Qué es el Psicrono?'}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                </div>
+
+                {/* COLUMNA DERECHA: MATRIZ VISUAL DEL TZOLKIN (BANCO PSI 13x20) */}
+                <div className="lg:col-span-5 bg-white/5 border border-white/10 rounded-2xl p-4">
+                  <TzolkinMiniMatrix
+                    kinDiario={energia.maya.kinNumero}
+                    kinPsicrono={psicrono.kinNumero}
+                    selectedKin={kinActivo?.kinNumero}
+                    onSelectKin={verOraculoDeKin}
+                  />
+                </div>
+
+              </div>
+            ) : (
+              <div className="relative z-10 bg-emerald-950/60 border border-emerald-400/40 rounded-2xl p-6 text-center space-y-2">
+                <div className="text-3xl">🌿✨</div>
+                <h4 className="font-serif text-xl font-black text-emerald-200">
+                  {psicrono.fecha13Lunas?.etiqueta}
+                </h4>
+                <p className="text-xs sm:text-sm text-emerald-100/90 max-w-2xl mx-auto leading-relaxed">
+                  {psicrono.mensajeEspecial}
+                </p>
+              </div>
+            )}
+
+            {/* Guía pedagógica desplegable */}
+            {mostrarGuiaPsicrono && (
+              <div className="relative z-10 bg-slate-950/75 border border-violet-400/30 rounded-2xl p-5 text-xs sm:text-sm text-indigo-100/90 space-y-2.5 leading-relaxed">
+                <h5 className="font-serif font-bold text-base text-amber-200">
+                  ¿Cómo funciona el Psicrono del Tzolkin en el Banco Psi?
+                </h5>
+                <p>
+                  Mientras el <strong>Kin Diario</strong> avanza un paso cada día de forma lineal e infinita, el <strong>Psicrono (Unidad Psi Crono)</strong> conecta cada día del <strong>Sincronario de las 13 Lunas de 28 días</strong> (que comienza cada 26 de julio) con una coordenada fija de la matriz <strong>Tzolkin de 260 kines</strong> en el <strong>Banco Psi</strong> — el campo de memoria colectiva de la noósfera formulado por José Argüelles.
+                </p>
+                <p>
+                  ¿Cómo se distribuyen los <strong>364 días</strong> del año lunar en los <strong>260 kines</strong> del Tzolkin? Los <strong>208 kines comunes</strong> rigen 1 día cada uno (días <strong>7 al 22</strong> de cada luna), y los <strong>52 Portales de Activación Galáctica (GAP)</strong> —que forman el Telar de Maya en verde— sostienen <strong>3 días consecutivos</strong> cada uno (días <strong>1–3, 4–6, 23–25 y 26–28</strong> de cada luna): <code className="bg-white/10 px-1.5 py-0.5 rounded font-mono text-violet-200">208 × 1 + 52 × 3 = 364 días</code> (+ el Día Fuera del Tiempo del 25 de julio).
+                </p>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* 3.1 BANNER DEL CASTILLO ACTUAL (52 DÍAS) */}
         {kinActivo?.castillo && (
@@ -527,12 +874,20 @@ export default function EnergiaDelDiaSection({ config, onGoToInscripcion, onGoTo
         )}
 
         {/* 3.3 BARRA DE CONTROL Y SELECTOR RÁPIDO DE LA 5TA FUERZA */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 backdrop-blur-md p-4 rounded-3xl border border-stone-200/90 shadow-xs">
-          <div className="flex items-center gap-2">
+        <div
+          id="oraculo-quinta-fuerza"
+          className="flex flex-wrap items-center justify-between gap-3 bg-white/95 backdrop-blur-md p-4 rounded-3xl border border-stone-200/90 shadow-xs scroll-mt-20"
+        >
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-black uppercase text-stone-600 tracking-wider">
               Oráculo Activo:
             </span>
-            <span className="text-xs font-bold font-serif text-stone-900 bg-amber-100/80 text-amber-950 px-3 py-1 rounded-xl border border-amber-300 shadow-2xs">
+            <span className={`text-xs font-bold font-serif px-3 py-1 rounded-xl border shadow-2xs ${
+              psicrono?.disponible && kinActivo.kinNumero === psicrono.kinNumero
+                ? 'bg-violet-100 text-violet-950 border-violet-300'
+                : 'bg-amber-100/80 text-amber-950 border-amber-300'
+            }`}>
+              {psicrono?.disponible && kinActivo.kinNumero === psicrono.kinNumero ? 'Ψ Psicrono • ' : ''}
               Kin {kinActivo.kinNumero}: {kinActivo.kinNombre}
             </span>
           </div>
@@ -544,6 +899,21 @@ export default function EnergiaDelDiaSection({ config, onGoToInscripcion, onGoTo
                 className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <span>📅 Volver al Kin de Hoy ({energia.maya.kinNumero})</span>
+              </button>
+            )}
+
+            {psicrono?.disponible && (
+              <button
+                onClick={() => setSelectedKinNumero(psicrono.kinNumero)}
+                className={`text-xs font-black px-3.5 py-2 rounded-xl border transition-all flex items-center gap-1.5 cursor-pointer ${
+                  kinActivo.kinNumero === psicrono.kinNumero
+                    ? 'bg-violet-600 text-white border-violet-700 shadow-xs'
+                    : 'bg-violet-50 hover:bg-violet-100 text-violet-950 border-violet-300 shadow-2xs'
+                }`}
+                title="Explorar el Oráculo de la 5ta Fuerza del Psicrono del Tzolkin de hoy"
+              >
+                <Brain className="w-3.5 h-3.5" />
+                <span>Ver Psicrono Hoy (Kin {psicrono.kinNumero})</span>
               </button>
             )}
 
@@ -895,11 +1265,11 @@ export default function EnergiaDelDiaSection({ config, onGoToInscripcion, onGoTo
                 Fundación para la Ley del Tiempo & El Encanto del Sueño
               </h3>
               <p className="text-xs text-stone-700 leading-relaxed">
-                Basado en la investigación del <strong>Dr. José Argüelles (Valum Votan)</strong> y <strong>Lloydine Argüelles (Bolon Ik)</strong>. Utiliza la matriz armónica ininterrumpida de 260 kines (13 tonos galácticos de creación × 20 sellos solares), con cálculo del Kin diario, la Onda Encantada y el Oráculo de la Quinta Fuerza alineado al huso horario de Buenos Aires.
+                Basado en la investigación del <strong>Dr. José Argüelles (Valum Votan)</strong> y <strong>Lloydine Argüelles (Bolon Ik)</strong>. Utiliza la matriz armónica ininterrumpida de 260 kines (13 tonos galácticos × 20 sellos solares), el <strong>Sincronario de las 13 Lunas de 28 días</strong>, la <strong>Unidad Psi Crono (Banco Psi)</strong> con los 52 Portales GAP, la Onda Encantada y el Oráculo de la Quinta Fuerza alineados al huso horario de Buenos Aires.
               </p>
               {mostrarReferencias && (
                 <div className="pt-2 border-t border-emerald-100 text-[11px] text-stone-600 space-y-1.5 font-light">
-                  <p><strong>• Obras canónicas:</strong> <em>El Factor Maya: Un camino más allá de la tecnología</em> (1987); <em>The Dreamspell / El Encanto del Sueño</em> (1991); <em>El Tiempo y la Tecnosfera</em> (2002).</p>
+                  <p><strong>• Obras canónicas:</strong> <em>La Tierra en Ascenso</em> (1984, Banco Psi); <em>El Factor Maya</em> (1987); <em>The Dreamspell / El Encanto del Sueño</em> (1991); <em>Telektonon</em> y <em>El Tiempo y la Tecnosfera</em> (2002).</p>
                   <p><strong>• Custodia:</strong> Foundation for the Law of Time (Ashland, Oregon, EE.UU.).</p>
                 </div>
               )}

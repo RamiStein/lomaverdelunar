@@ -332,6 +332,75 @@ export const PALABRAS_CLAVE_TONOS = [
   "Trascendencia"
 ];
 
+// Las 13 Lunas de 28 días del Sincronario 13:20 (comienzan cada 26 de Julio)
+export const LUNAS_13 = [
+  { numero: 1, nombre: "Luna Magnética", totem: "Murciélago", icono: "🦇", poder: "Propósito", accion: "Unificar", pregunta: "¿Cuál es mi propósito?" },
+  { numero: 2, nombre: "Luna Lunar", totem: "Escorpión", icono: "🦂", poder: "Desafío", accion: "Estabilizar", pregunta: "¿Cuál es mi desafío?" },
+  { numero: 3, nombre: "Luna Eléctrica", totem: "Venado", icono: "🦌", poder: "Servicio", accion: "Vincular", pregunta: "¿Cómo puedo dar el mejor servicio?" },
+  { numero: 4, nombre: "Luna Autoexistente", totem: "Lechuza", icono: "🦉", poder: "Forma", accion: "Medir", pregunta: "¿Cuál es la forma de la acción?" },
+  { numero: 5, nombre: "Luna Entonada", totem: "Pavo Real", icono: "🦚", poder: "Esplendor", accion: "Comandar", pregunta: "¿Cómo puedo aumentar mi esplendor?" },
+  { numero: 6, nombre: "Luna Rítmica", totem: "Lagarto", icono: "🦎", poder: "Igualdad", accion: "Organizar", pregunta: "¿Cómo puedo extender mi igualdad a otros?" },
+  { numero: 7, nombre: "Luna Resonante", totem: "Mono", icono: "🐒", poder: "Sintonización", accion: "Canalizar", pregunta: "¿Cómo puedo armonizar mi servicio con los demás?" },
+  { numero: 8, nombre: "Luna Galáctica", totem: "Halcón", icono: "🦅", poder: "Integridad", accion: "Modelar", pregunta: "¿Vivo lo que creo?" },
+  { numero: 9, nombre: "Luna Solar", totem: "Jaguar", icono: "🐆", poder: "Intención", accion: "Realizar", pregunta: "¿Cómo alcanzo mi propósito?" },
+  { numero: 10, nombre: "Luna Planetaria", totem: "Perro", icono: "🐺", poder: "Manifestación", accion: "Producir", pregunta: "¿Cómo perfecciono lo que hago?" },
+  { numero: 11, nombre: "Luna Espectral", totem: "Serpiente", icono: "🐍", poder: "Liberación", accion: "Divulgar", pregunta: "¿Cómo libero y dejo ir?" },
+  { numero: 12, nombre: "Luna Cristal", totem: "Conejo", icono: "🐇", poder: "Cooperación", accion: "Universalizar", pregunta: "¿Cómo me dedico a todo lo que vive?" },
+  { numero: 13, nombre: "Luna Cósmica", totem: "Tortuga", icono: "🐢", poder: "Presencia", accion: "Trascender", pregunta: "¿Cómo expando mi alegría y amor?" }
+];
+
+// Los 7 Plasmas Radiales (días 1 al 7 de cada héptada semanal)
+export const PLASMAS_RADIALES = [
+  { diaSemana: 1, nombre: "Dali", chakra: "Corona", accion: "Apuntar", color: "Amarillo", lema: "Mi padre es la consciencia intrínseca. Yo siento el calor." },
+  { diaSemana: 2, nombre: "Seli", chakra: "Raíz", accion: "Fluir", color: "Rojo", lema: "Mi madre es la esfera absoluta. Yo veo la luz." },
+  { diaSemana: 3, nombre: "Gamma", chakra: "Tercer Ojo", accion: "Pacificar", color: "Blanco", lema: "Mi linaje es la unión de la consciencia intrínseca y la esfera absoluta. Yo alcanzo el poder de la paz." },
+  { diaSemana: 4, nombre: "Kali", chakra: "Centro Secreto", accion: "Establecer", color: "Azul", lema: "Mi nombre es el glorioso nacido del loto. Yo catalizo la luz y el calor internos." },
+  { diaSemana: 5, nombre: "Alfa", chakra: "Garganta", accion: "Liberar", color: "Amarillo", lema: "Mi patria es la esfera absoluta no nacida. Yo libero el electrón doble extendido en el polo sur." },
+  { diaSemana: 6, nombre: "Limi", chakra: "Plexo Solar", accion: "Purificar", color: "Rojo", lema: "Consumo pensamientos dualistas como alimento. Yo purifico el electrón mental en el polo norte." },
+  { diaSemana: 7, nombre: "Silio", chakra: "Corazón", accion: "Descargar", color: "Blanco", lema: "Mi rol es cumplir las acciones del Buda. Yo descargo el electrón-neutrón mental en el centro de la Tierra." }
+];
+
+export const HEPTADAS = [
+  { numero: 1, color: "Roja", nombre: "Héptada Roja (Días 1–7)", lema: "El conocimiento inicia la visión." },
+  { numero: 2, color: "Blanca", nombre: "Héptada Blanca (Días 8–14)", lema: "La humildad refina la meditación." },
+  { numero: 3, color: "Azul", nombre: "Héptada Azul (Días 15–21)", lema: "La paciencia transforma la conducta." },
+  { numero: 4, color: "Amarilla", nombre: "Héptada Amarilla (Días 22–28)", lema: "El poder madura el fruto." }
+];
+
+// Tabla canónica del Banco Psi (Ley del Tiempo / El Encantamiento del Sueño)
+// 52 Portales de Activación Galáctica (GAP): cada uno rige 3 días consecutivos (días 1-3, 4-6, 23-25, 26-28 de cada luna)
+export const PSI_GAP_POR_LUNA = [
+  null,
+  [1, 20, 241, 260],
+  [22, 39, 222, 239],
+  [43, 58, 203, 218],
+  [50, 51, 210, 211],
+  [64, 77, 184, 197],
+  [69, 72, 189, 192],
+  [85, 96, 165, 176],
+  [88, 93, 168, 173],
+  [106, 115, 146, 155],
+  [107, 114, 147, 154],
+  [108, 113, 148, 153],
+  [109, 112, 149, 152],
+  [110, 111, 150, 151]
+];
+
+export const PORTALES_GAP = PSI_GAP_POR_LUNA.slice(1).flat().sort((a, b) => a - b);
+const PORTALES_GAP_SET = new Set(PORTALES_GAP);
+
+// 208 Kines no-GAP en orden ascendente: cubren los días 7 al 22 de cada una de las 13 lunas (13 × 16 = 208)
+const KINES_NO_GAP = [];
+for (let k = 1; k <= 260; k++) {
+  if (!PORTALES_GAP_SET.has(k)) {
+    KINES_NO_GAP.push(k);
+  }
+}
+
+export function esPortalGAP(kinNumero) {
+  return PORTALES_GAP_SET.has(kinNumero);
+}
+
 export function getKinDataByNumber(kinNumero, kinDiaActual = null) {
   const kin = ((kinNumero - 1) % 260 + 260) % 260 + 1;
   const tonoIdx = (kin - 1) % 13;
@@ -348,6 +417,9 @@ export function getKinDataByNumber(kinNumero, kinDiaActual = null) {
 
   const kinNombre = `${sello.raiz} ${tono.nombreCorto} ${sello.color}`;
   const kinCodigo = `Kin ${kin} • ${sello.maya} • Tono ${tono.numero}`;
+  const columnaTzolkin = Math.floor((kin - 1) / 20) + 1;
+  const filaTzolkin = ((kin - 1) % 20) + 1;
+  const portalGAP = PORTALES_GAP_SET.has(kin);
 
   // Castillo
   const castilloNumero = Math.floor((kin - 1) / 52) + 1;
@@ -423,6 +495,9 @@ export function getKinDataByNumber(kinNumero, kinDiaActual = null) {
     kinNumero: kin,
     kinNombre,
     kinCodigo,
+    esPortalGAP: portalGAP,
+    columnaTzolkin,
+    filaTzolkin,
     selloNombre: sello.nombre,
     selloIcono: sello.icono,
     selloColor: `${sello.color} (${sello.raza})`,
@@ -509,7 +584,7 @@ export function getKinDataByNumber(kinNumero, kinDiaActual = null) {
   };
 }
 
-function calculateMayaKin(date) {
+function getBuenosAiresDateParts(date) {
   const formatter = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Argentina/Buenos_Aires',
     year: 'numeric',
@@ -519,13 +594,156 @@ function calculateMayaKin(date) {
   const parts = formatter.formatToParts(date);
   const p = {};
   parts.forEach(part => { p[part.type] = parseInt(part.value, 10); });
-  
+  return p;
+}
+
+function calculateMayaKin(date) {
+  const p = getBuenosAiresDateParts(date);
   const targetUtc = Date.UTC(p.year, p.month - 1, p.day);
   const baseUtc = Date.UTC(2026, 9, 15); // 15 de Octubre de 2026 = Kin 50
   const diffDays = Math.round((targetUtc - baseUtc) / 86400000);
   
   const kinNumero = ((50 - 1 + diffDays) % 260 + 260) % 260 + 1;
   return getKinDataByNumber(kinNumero, kinNumero);
+}
+
+/**
+ * Calcula la coordenada del Sincronario de las 13 Lunas (28 días por luna, inicio 26 de Julio)
+ */
+export function calculateFecha13Lunas(date = new Date()) {
+  const p = getBuenosAiresDateParts(date);
+  const { year, month, day } = p;
+
+  if (month === 2 && day === 29) {
+    return {
+      esHunabKu: true,
+      esDiaFueraDelTiempo: false,
+      codigoCorto: "0.0",
+      etiqueta: "0.0 Hunab Ku • Día Bisiesto",
+      descripcionEspecial: "El 29 de febrero no avanza la cuenta del Sincronario de las 13 Lunas ni del Banco Psi: es un portal atemporal de recalibración galáctica."
+    };
+  }
+
+  if (month === 7 && day === 25) {
+    return {
+      esHunabKu: false,
+      esDiaFueraDelTiempo: true,
+      codigoCorto: "DFT",
+      etiqueta: "Día Fuera del Tiempo (25 de Julio)",
+      descripcionEspecial: "El 25 de julio está fuera de las 13 Lunas y no lleva Unidad Psi Crono: es el día verde de paz, arte, perdón y celebración de la libertad universal."
+    };
+  }
+
+  // Usar año no bisiesto de referencia para ignorar el 29 de febrero según la Ley del Tiempo
+  const refYear = (month > 7 || (month === 7 && day >= 26)) ? 2001 : 2002;
+  const targetRefUtc = Date.UTC(refYear, month - 1, day);
+  const startRefUtc = Date.UTC(2001, 6, 26); // 26 de Julio = Luna 1, Día 1
+  const dayIndex = Math.round((targetRefUtc - startRefUtc) / 86400000); // 0..363
+
+  const lunaNumero = Math.floor(dayIndex / 28) + 1; // 1..13
+  const dia = (dayIndex % 28) + 1; // 1..28
+  const lunaInfo = LUNAS_13[lunaNumero - 1];
+  const heptadaNumero = Math.floor((dia - 1) / 7) + 1; // 1..4
+  const heptada = HEPTADAS[heptadaNumero - 1];
+  const plasma = PLASMAS_RADIALES[(dia - 1) % 7];
+  const anioInicio = (month > 7 || (month === 7 && day >= 26)) ? year : year - 1;
+
+  return {
+    esHunabKu: false,
+    esDiaFueraDelTiempo: false,
+    lunaNumero,
+    lunaNombre: lunaInfo.nombre,
+    lunaTotem: lunaInfo.totem,
+    lunaIcono: lunaInfo.icono,
+    lunaPoder: lunaInfo.poder,
+    lunaAccion: lunaInfo.accion,
+    lunaPregunta: lunaInfo.pregunta,
+    dia,
+    diaDelAnio: dayIndex + 1,
+    heptadaNumero,
+    heptada,
+    plasma,
+    anioSincronario: anioInicio,
+    codigoCorto: `${lunaNumero}.${dia}`,
+    etiqueta: `${lunaInfo.nombre} del ${lunaInfo.totem} • Día ${dia} (${plasma.nombre})`
+  };
+}
+
+/**
+ * Calcula la Unidad Psi Crono (Psicrono del Tzolkin) del Banco Psi para una fecha dada.
+ * Mapeo canónico 13:20:
+ * - Días 7 al 22 de cada luna: 208 Kines no-GAP (1 día cada uno, 16 por luna).
+ * - Días 1–3, 4–6, 23–25 y 26–28 de cada luna: 52 Portales GAP (3 días consecutivos cada uno).
+ */
+export function calculatePsicrono(date = new Date()) {
+  const fecha13Lunas = calculateFecha13Lunas(date);
+
+  if (fecha13Lunas.esDiaFueraDelTiempo || fecha13Lunas.esHunabKu) {
+    return {
+      disponible: false,
+      esDiaFueraDelTiempo: !!fecha13Lunas.esDiaFueraDelTiempo,
+      esHunabKu: !!fecha13Lunas.esHunabKu,
+      fecha13Lunas,
+      kinNumero: null,
+      kin: null,
+      esPortalGAP: false,
+      mensajeEspecial: fecha13Lunas.descripcionEspecial
+    };
+  }
+
+  const { lunaNumero, dia } = fecha13Lunas;
+  let psiKinNumero;
+  let diaEnPortal = null;
+  let rangoDiasLuna = `Día ${dia}`;
+  let tipoUnidad = "Unidad Diaria (1 día)";
+
+  if (dia <= 6 || dia >= 23) {
+    const slot = dia <= 3 ? 0 : dia <= 6 ? 1 : dia <= 25 ? 2 : 3;
+    psiKinNumero = PSI_GAP_POR_LUNA[lunaNumero][slot];
+    const inicioTramo = [1, 4, 23, 26][slot];
+    diaEnPortal = (dia - inicioTramo) + 1; // 1, 2 o 3
+    rangoDiasLuna = `Días ${inicioTramo} al ${inicioTramo + 2}`;
+    tipoUnidad = `Portal de Activación Galáctica (Día ${diaEnPortal} de 3)`;
+  } else {
+    psiKinNumero = KINES_NO_GAP[(lunaNumero - 1) * 16 + (dia - 7)];
+  }
+
+  const kin = getKinDataByNumber(psiKinNumero, psiKinNumero);
+  const kinParOculto = 261 - psiKinNumero;
+  const parOcultoSello = MAYA_SELLOS[(kinParOculto - 1) % 20];
+  const parOcultoTono = MAYA_TONOS[(kinParOculto - 1) % 13];
+  const placaEstacion = lunaNumero <= 3
+    ? "Placa 1 • Cuadrante Norte-Este"
+    : lunaNumero <= 6
+    ? "Placa 2 • Cuadrante Sur-Oeste"
+    : lunaNumero <= 9
+    ? "Placa 3 • Cuadrante Central-Armónico"
+    : "Placa 4 • Cuadrante de Cierre Galáctico";
+
+  return {
+    disponible: true,
+    esDiaFueraDelTiempo: false,
+    esHunabKu: false,
+    fecha13Lunas,
+    kinNumero: psiKinNumero,
+    kinNombre: kin.kinNombre,
+    kinCodigo: kin.kinCodigo,
+    selloIcono: kin.selloIcono,
+    esPortalGAP: kin.esPortalGAP,
+    diaEnPortal,
+    rangoDiasLuna,
+    tipoUnidad,
+    columnaTzolkin: kin.columnaTzolkin,
+    filaTzolkin: kin.filaTzolkin,
+    placaEstacion,
+    parSimetrico: {
+      kinNumero: kinParOculto,
+      nombre: `${parOcultoSello.raiz} ${parOcultoTono.nombreCorto} ${parOcultoSello.color}`,
+      icono: parOcultoSello.icono
+    },
+    resumenNoosfera: `Hoy el Banco Psi planetario activa la coordenada ${fecha13Lunas.codigoCorto} (${fecha13Lunas.lunaNombre}, día ${dia}) a través del Kin ${psiKinNumero} (${kin.kinNombre}), abriendo en la memoria colectiva de la noósfera ${kin.selloPoder.toLowerCase()} con la vibración ${kin.tono.nombreCorto.toLowerCase()} de ${kin.tono.cualidad}.`,
+    kin
+  };
 }
 
 function getFormattedFechaTexto(date) {
@@ -595,15 +813,19 @@ export function getEnergiaDelDia(config, targetDate = new Date()) {
     oraculo
   };
 
+  const psicrono = calculatePsicrono(targetDate);
+
   const sintoniaLomaVerde = {
     titulo: "Sintonía Comunitaria para Hoy en Loma Verde",
     bajada: "¿Cómo resuena esta frecuencia en nuestro barrio y con la tierra?",
-    reflexion: `Hoy, ${fechaTexto}, el cielo y la tierra se entrelazan en Loma Verde. Con el Sol en ${sol.signo} ${sol.simbolo} transitamos la energía de ${sol.arquetipo.toLowerCase()}, mientras que la Luna en ${luna.signo} ${luna.simbolo} (${luna.fase?.name || 'Fase activa'} al ${luna.fase?.illumination || 50}%) inspira ${luna.descripcion.toLowerCase()} En el sincronario sagrado 13:20, el ${maya.kinCodigo} (${maya.kinNombre}) pulsa la ${maya.ondaEncantada}: una frecuencia sagrada para ${maya.tonoAccion.toLowerCase()} y desplegar ${maya.selloPoder.toLowerCase()}. En nuestro barrio, es un día propicio para cultivar la fraternidad cotidiana, compartir saberes en la huerta y fortalecer los lazos de reciprocidad entre vecinos y emprendedores.`,
+    reflexion: `Hoy, ${fechaTexto}, el cielo y la tierra se entrelazan en Loma Verde. Con el Sol en ${sol.signo} ${sol.simbolo} transitamos la energía de ${sol.arquetipo.toLowerCase()}, mientras que la Luna en ${luna.signo} ${luna.simbolo} (${luna.fase?.name || 'Fase activa'} al ${luna.fase?.illumination || 50}%) inspira ${luna.descripcion.toLowerCase()} En el sincronario sagrado 13:20, el ${maya.kinCodigo} (${maya.kinNombre}) pulsa la ${maya.ondaEncantada}: una frecuencia sagrada para ${maya.tonoAccion.toLowerCase()} y desplegar ${maya.selloPoder.toLowerCase()}.${psicrono.disponible ? ` Desde el Banco Psi planetario, el Psicrono del día es el Kin ${psicrono.kinNumero} (${psicrono.kinNombre}) en la ${psicrono.fecha13Lunas.lunaNombre}, día ${psicrono.fecha13Lunas.dia} (${psicrono.fecha13Lunas.plasma.nombre}).` : ''} En nuestro barrio, es un día propicio para cultivar la fraternidad cotidiana, compartir saberes en la huerta y fortalecer los lazos de reciprocidad entre vecinos y emprendedores.`,
     claves: [
       `🌿 Sintonía Solar: ${sol.lema}`,
       `🌙 Clima Emocional: ${luna.lema}`,
       `🌀 Frecuencia 13:20: ${maya.selloAccion} bajo el llamado de ${maya.tonoAccion.toLowerCase()}.`,
-      `✨ Pregunta Oracular: "${maya.tonoPregunta}"`
+      psicrono.disponible
+        ? `🧠 Psicrono del Tzolkin (Banco Psi ${psicrono.fecha13Lunas.codigoCorto}): Kin ${psicrono.kinNumero} • ${psicrono.kinNombre} — ${psicrono.kin.selloAccion} (${psicrono.tipoUnidad}).`
+        : `✨ Pregunta Oracular: "${maya.tonoPregunta}"`
     ],
     ...(customData.sintoniaLomaVerde || {})
   };
@@ -675,6 +897,7 @@ export function getEnergiaDelDia(config, targetDate = new Date()) {
     sol,
     luna,
     maya,
+    psicrono,
     sintoniaLomaVerde,
     transitosPlanetarios
   };
@@ -686,6 +909,12 @@ export const ENERGIA_DEFAULT = getEnergiaDelDia();
  * Genera el texto formateado para compartir por WhatsApp
  */
 export function generarMensajeWhatsAppEnergia(energia) {
+  const bloquePsicrono = energia.psicrono?.disponible
+    ? `🧠 *PSICRONO DEL TZOLKIN (BANCO PSI): ${energia.psicrono.kinNombre.toUpperCase()}* (Kin ${energia.psicrono.kinNumero})\n` +
+      `🗓️ *Sincronario 13 Lunas:* ${energia.psicrono.fecha13Lunas.etiqueta} (${energia.psicrono.fecha13Lunas.codigoCorto})\n` +
+      `• Coordenada: Columna ${energia.psicrono.columnaTzolkin}, Fila ${energia.psicrono.filaTzolkin} • ${energia.psicrono.tipoUnidad}.\n\n`
+    : '';
+
   return `✨ *LA ENERGÍA DE HOY • LOMA VERDE LUNAR 13:20* ✨\n` +
     `🗓️ *${energia.fechaTexto}*\n\n` +
     `⚡ *HITO CÓSMICO:* ¡Plutón despierta y arranca DIRECTO en Acuario! ♒ Se destraba la energía de transformación colectiva, libertad comunitaria y poder de las redes horizontales.\n\n` +
@@ -699,6 +928,7 @@ export function generarMensajeWhatsAppEnergia(energia) {
     `🌀 *Onda Encantada:* ${energia.maya.ondaEncantada}\n` +
     `• Sello: ${energia.maya.selloNombre} → ${energia.maya.selloPoder}.\n` +
     `• Tono: ${energia.maya.tonoNombre} → ${energia.maya.tonoPoder}.\n\n` +
+    bloquePsicrono +
     `📜 *AFIRMACIÓN DEL KIN:*\n` +
     `_${energia.maya.afirmacion}_\n\n` +
     `🌿 *CLAVE PARA LOMA VERDE:*\n` +
