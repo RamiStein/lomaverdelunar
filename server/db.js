@@ -1009,6 +1009,10 @@ class Database {
     });
   }
 
+  getSeedNoticiaById(id) {
+    return (SEED_DATA.noticias || []).find(n => n.id === id) || (this.data?.noticias || []).find(n => n.id === id) || null;
+  }
+
   async getNoticiaById(id) {
     if (firebase.isFirebaseEnabled()) {
       const fdb = firebase.getDb();

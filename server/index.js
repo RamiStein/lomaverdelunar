@@ -969,7 +969,7 @@ function getBaseHtml() {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%99%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -980,34 +980,67 @@ function getBaseHtml() {
 </html>`;
 }
 
-// Inyector de etiquetas Open Graph y Twitter Cards limpio sin duplicados
-function injectDynamicOgTags(rawHtml, { title, description, image, url }) {
-  const escape = (str) => (str || '').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  
-  // Limpiar cualquier etiqueta previa (para evitar que WhatsApp o Facebook tomen la primera imagen estática que encuentren)
+// Inyector de etiquetas Open Graph y Twitter Cards limpio, al inicio de <head> (compatible 100% con WhatsApp/Facebook)
+function buildOgMetaBlock({ title, description, image, url }) {
+  const escape = (str) => (str || '').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\s+/g, ' ').trim();
+  const safeTitle = escape(title);
+  const safeDesc = escape(description);
+  const imgLower = (image || '').toLowerCase();
+  const imgType = imgLower.endsWith('.png') ? 'image/png' : imgLower.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
+
+  return `
+    <title>${safeTitle}</title>
+    <meta name="description" content="${safeDesc}" />
+    <meta property="og:site_name" content="Loma Verde Lunar" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="${escape(url)}" />
+    <meta property="og:title" content="${safeTitle}" />
+    <meta property="og:description" content="${safeDesc}" />
+    <meta property="og:image" content="${escape(image)}" />
+    <meta property="og:image:secure_url" content="${escape(image)}" />
+    <meta property="og:image:type" content="${imgType}" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="576" />
+    <meta property="og:image:alt" content="${safeTitle}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${safeTitle}" />
+    <meta name="twitter:description" content="${safeDesc}" />
+    <meta name="twitter:image" content="${escape(image)}" />`;
+}
+
+function injectDynamicOgTags(rawHtml, meta) {
+  // Limpiar cualquier etiqueta previa para evitar duplicados
   let cleaned = rawHtml
     .replace(/<title>[\s\S]*?<\/title>/gi, '')
     .replace(/<meta\s+name=["']description["'][^>]*>/gi, '')
     .replace(/<meta\s+property=["']og:[^"']+["'][^>]*>/gi, '')
-    .replace(/<meta\s+name=["']twitter:[^"']+["'][^>]*>/gi, '');
+    .replace(/<meta\s+name=["']twitter:[^"']+["'][^>]*>/gi, '')
+    .replace(/<!--\s*(Open Graph \/ Facebook|Twitter)\s*-->/gi, '');
 
-  const ogBlock = `
-    <title>${escape(title)}</title>
-    <meta name="description" content="${escape(description)}" />
-    <meta property="og:site_name" content="Loma Verde Lunar" />
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content="${escape(title)}" />
-    <meta property="og:description" content="${escape(description)}" />
-    <meta property="og:image" content="${image}" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:url" content="${url}" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${escape(title)}" />
-    <meta name="twitter:description" content="${escape(description)}" />
-    <meta name="twitter:image" content="${image}" />`;
+  const ogBlock = buildOgMetaBlock(meta);
 
-  return cleaned.replace('</head>', `${ogBlock}\n  </head>`);
+  // Inyectar INMEDIATAMENTE después de <meta charset="UTF-8" /> (primeros bytes de <head>)
+  if (/<meta\s+charset=["'][^"']+["']\s*\/?>/i.test(cleaned)) {
+    return cleaned.replace(/(<meta\s+charset=["'][^"']+["']\s*\/?>)/i, `$1${ogBlock}`);
+  }
+  return cleaned.replace(/<head>/i, `<head>${ogBlock}`);
+}
+
+function buildCrawlerHtml(meta) {
+  const escape = (str) => (str || '').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const ogBlock = buildOgMetaBlock(meta);
+  return `<!doctype html>
+<html lang="es" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="UTF-8" />${ogBlock}
+  </head>
+  <body>
+    <h1>${escape(meta.title)}</h1>
+    <p>${escape(meta.description)}</p>
+    <img src="${escape(meta.image)}" alt="${escape(meta.title)}" />
+  </body>
+</html>`;
 }
 
 // Controlador de Renderizado SSR con Open Graph Dinámico
@@ -1025,7 +1058,19 @@ const handleSsrOg = async (req, res) => {
     const notaId = req.query.nota;
     if (notaId) {
       try {
-        const nota = await db.getNoticiaById(notaId);
+        // Fallback inmediato a SEED_DATA si Firestore demora más de 1.2s (evita timeout de WhatsApp)
+        const seedNota = db.getSeedNoticiaById(notaId);
+        let nota = null;
+        try {
+          nota = await Promise.race([
+            db.getNoticiaById(notaId),
+            new Promise((resolve) => setTimeout(() => resolve(seedNota), 1200))
+          ]);
+        } catch (errDb) {
+          nota = seedNota;
+        }
+        if (!nota) nota = seedNota;
+
         if (nota) {
           ogTitle = `${nota.titulo} • El Diario Lunar`;
           ogDesc = nota.copete || nota.bajada || (nota.texto ? nota.texto.slice(0, 180) + '...' : ogDesc);
@@ -1045,7 +1090,7 @@ const handleSsrOg = async (req, res) => {
     } else if (req.path === '/noalaantena' || req.path === '/antena') {
       ogTitle = "Alerta Vecinal: No a la Antena 5G en Loma Verde";
       ogDesc = "Sumá tu firma al petitorio vecinal en resguardo de la salud y el arbolado histórico.";
-      ogImage = "https://lomaverdelunar.online/loma-verde-callecita-opt.jpg";
+      ogImage = "https://lomaverdelunar.online/alerta-antena-grua-og.jpg";
     } else if (req.path === '/energia') {
       ogTitle = "La Energía de Hoy • Sincronario Lunar 13:20 • Loma Verde";
       ogDesc = "Sintonía cósmica, tránsitos astrológicos y kin maya del día para la comunidad de Loma Verde.";
@@ -1056,15 +1101,17 @@ const handleSsrOg = async (req, res) => {
       ogImage = "https://lomaverdelunar.online/girsu-reciclado.jpg";
     }
 
-    const finalHtml = injectDynamicOgTags(html, {
+    const meta = {
       title: ogTitle,
       description: ogDesc,
       image: ogImage,
       url: ogUrl
-    });
+    };
+
+    const finalHtml = injectDynamicOgTags(html, meta);
 
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300');
+    res.setHeader('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
     res.send(finalHtml);
   } catch (err) {
     console.error('Error en handleSsrOg:', err);
