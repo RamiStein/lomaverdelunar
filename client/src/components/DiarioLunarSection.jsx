@@ -316,8 +316,15 @@ export default function DiarioLunarSection({ config, initialNoticias = [], onBac
               ÚLTIMO MOMENTO
             </span>
             <div className="truncate flex-1 font-medium text-stone-100">
-              <span className="cursor-pointer hover:underline" onClick={() => onGoToAntena && onGoToAntena()}>
-                🚨 <strong>Asamblea de Los Aromos:</strong> Vecinos ratifican la vigilia pacífica y el rechazo a la antena 5G ilegal en Loma Verde.
+              <span className="cursor-pointer hover:underline" onClick={() => {
+                const alertaNota = noticias.find(n => n.id === 'noticia-alerta-antena-inconsulta-2026');
+                if (alertaNota) {
+                  handleOpenNota(alertaNota);
+                } else if (onGoToAntena) {
+                  onGoToAntena();
+                }
+              }}>
+                🚨 <strong>ALERTA VECINAL URGENTE:</strong> Intentan avanzar con la antena en Loma Verde sin avisar a los vecinos ni cumplir la ley — Leé los fundamentos y sumá tu firma.
               </span>
             </div>
             <button 
@@ -619,6 +626,59 @@ export default function DiarioLunarSection({ config, initialNoticias = [], onBac
                             handleShareWhatsApp(notaPrincipal);
                           }}
                           className="w-full sm:w-auto bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700 font-bold text-xs uppercase tracking-wider px-3.5 py-2.5 rounded-xl shadow-md transition-all whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          <MessageCircle className="w-4 h-4 text-emerald-400" />
+                          <span>Difundir</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* CALL TO ACTION DESTACADO: ALERTA ANTENA INCONSULTA */}
+                  {(notaPrincipal.id === 'noticia-alerta-antena-inconsulta-2026' || (Array.isArray(notaPrincipal.etiquetas) && notaPrincipal.etiquetas.includes('#NoAlaAntena'))) && (
+                    <div 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (onGoToAntena) onGoToAntena();
+                      }}
+                      className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-red-900 via-stone-900 to-rose-950 text-white shadow-lg border-2 border-red-400/80 flex flex-col sm:flex-row items-center justify-between gap-4 cursor-pointer hover:scale-[1.01] hover:shadow-xl transition-all group/cta"
+                    >
+                      <div className="flex items-center gap-3.5 text-left">
+                        <div className="w-12 h-12 rounded-2xl bg-red-500/25 backdrop-blur-xs flex items-center justify-center text-2xl flex-shrink-0 shadow-inner border border-red-400/50 text-amber-300">
+                          🚨
+                        </div>
+                        <div>
+                          <div className="text-[11px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                            <span>Alerta Vecinal Activa • Ley 25.675 y Art. 41 CN</span>
+                            <span className="w-2 h-2 rounded-full bg-red-400 animate-ping" />
+                          </div>
+                          <h4 className="font-serif font-black text-base sm:text-lg text-white leading-tight">
+                            Sin consulta previa ni audiencia pública NO SE PUEDE instalar
+                          </h4>
+                          <p className="text-xs text-red-100/90 font-medium mt-0.5">
+                            Sumá tu firma al Petitorio Vecinal, consultá el dossier científico y difundí esta alerta en el barrio.
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
+                        <button 
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (onGoToAntena) onGoToAntena();
+                          }}
+                          className="w-full sm:w-auto bg-red-500 hover:bg-red-400 text-white font-black text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-md transition-all whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          <AlertCircle className="w-4 h-4" />
+                          <span>Firmar Petitorio</span>
+                        </button>
+                        <button 
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleShareWhatsApp(notaPrincipal);
+                          }}
+                          className="w-full sm:w-auto bg-stone-800 hover:bg-stone-700 text-stone-100 border border-stone-600 font-bold text-xs uppercase tracking-wider px-3.5 py-2.5 rounded-xl shadow-md transition-all whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <MessageCircle className="w-4 h-4 text-emerald-400" />
                           <span>Difundir</span>
@@ -1193,6 +1253,54 @@ export default function DiarioLunarSection({ config, initialNoticias = [], onBac
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Difundir Punto Verde en WhatsApp</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyLink(notaActiva)}
+                      className="w-full sm:w-auto bg-stone-800/90 hover:bg-stone-700 text-stone-200 border border-stone-700 font-bold text-xs uppercase tracking-wider px-4 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 text-center cursor-pointer"
+                    >
+                      {copiedLink ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                      <span>{copiedLink ? 'Enlace Copiado' : 'Copiar Enlace'}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* TARJETA DESTACADA: ALERTA URGENTE ANTENA INCONSULTA */}
+              {(notaActiva.id === 'noticia-alerta-antena-inconsulta-2026' || (Array.isArray(notaActiva.etiquetas) && notaActiva.etiquetas.includes('#NoAlaAntena'))) && (
+                <div className="my-6 p-5 rounded-2xl bg-gradient-to-r from-red-950 via-stone-900 to-rose-950 border-2 border-red-500/70 text-white space-y-3 shadow-lg">
+                  <div className="flex items-center gap-3">
+                    <span className="text-2xl">🚨</span>
+                    <div>
+                      <span className="text-[10px] font-black uppercase tracking-wider text-amber-300 block">
+                        Acción Ciudadana Inmediata • Defensa Legal y Sanitaria
+                      </span>
+                      <h4 className="font-serif font-bold text-base sm:text-lg text-white">
+                        Frenemos la instalación inconsulta de la antena en Loma Verde
+                      </h4>
+                    </div>
+                  </div>
+                  <p className="text-xs text-stone-200 leading-relaxed">
+                    Ingresá al expediente ciudadano para firmar la adhesión vecinal, descargar el Petitorio Formal listo para presentar ante el Municipio de Escobar y consultar los estudios médicos internacionales completos.
+                  </p>
+                  <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
+                    {onGoToAntena && (
+                      <button
+                        type="button"
+                        onClick={onGoToAntena}
+                        className="w-full sm:w-auto bg-red-600 hover:bg-red-500 text-white font-black text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                      >
+                        <AlertCircle className="w-4 h-4 text-amber-300" />
+                        <span>Firmar Adhesión y Ver Petitorio Formal</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => handleShareWhatsApp(notaActiva)}
+                      className="w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-stone-950 font-black text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      <span>Difundir Alerta en WhatsApp</span>
                     </button>
                     <button
                       type="button"
