@@ -2400,6 +2400,230 @@ class Database {
     }
     throw new Error("Publicación no encontrada");
   }
+
+  // ==========================================
+  // 10. VIAJES COMPARTIDOS VECINALES (CARPOOLING LOMA VERDE)
+  // ==========================================
+  async getViajesCompartidos(filtro = {}) {
+    let list = [];
+    if (firebase.isFirebaseEnabled()) {
+      try {
+        const fdb = firebase.getDb();
+        const snap = await fdb.collection('viajes_compartidos').get();
+        list = snap.docs.map(d => d.data());
+      } catch (e) {
+        console.error("Error leyendo viajes_compartidos en Firebase:", e.message);
+        list = [...(this.data.viajesCompartidos || [])];
+      }
+    } else {
+      list = [...(this.data.viajesCompartidos || [])];
+    }
+
+    if (filtro.tipo && filtro.tipo !== 'todos') {
+      list = list.filter(v => v.tipo === filtro.tipo);
+    }
+    if (filtro.frecuencia && filtro.frecuencia !== 'todas') {
+      list = list.filter(v => v.frecuencia === filtro.frecuencia);
+    }
+    if (filtro.estado && filtro.estado !== 'todos') {
+      list = list.filter(v => (v.estado || 'activo') === filtro.estado);
+    }
+    if (filtro.q) {
+      const q = String(filtro.q).toLowerCase().trim();
+      list = list.filter(v =>
+        (v.origen || '').toLowerCase().includes(q) ||
+        (v.destino || '').toLowerCase().includes(q) ||
+        (v.rutaDetalle || '').toLowerCase().includes(q) ||
+        (v.nombre || '').toLowerCase().includes(q) ||
+        (v.notas || '').toLowerCase().includes(q) ||
+        (v.vehiculo || '').toLowerCase().includes(q)
+      );
+    }
+
+    // Ordenar: activos primero, luego por fecha más cercana o creación más reciente
+    return list.sort((a, b) => {
+      const aAct = (a.estado || 'activo') === 'activo' ? 0 : 1;
+      const bAct = (b.estado || 'activo') === 'activo' ? 0 : 1;
+      if (aAct !== bAct) return aAct - bAct;
+      return (b.createdAt || '').localeCompare(a.createdAt || '');
+    });
+  }
+
+  async addViajeCompartido(v) {
+    const nombre = String(v.nombre || '').trim();
+    const whatsappRaw = String(v.whatsapp || '').trim();
+    const origen = String(v.origen || '').trim();
+    const destino = String(v.destino || '').trim();
+
+    if (!nombre || !whatsappRaw || !origen || !destino) {
+      throw new Error("Completá tu nombre, WhatsApp, origen y destino para publicar el viaje.");
+    }
+
+    const tipo = v.tipo === 'busco' ? 'busco' : 'ofrezco';
+    const frecuencia = v.frecuencia === 'recurrente' ? 'recurrente' : 'puntual';
+    const lugaresTotales = Math.max(1, Math.min(6, parseInt(v.lugaresTotales, 10) || (tipo === 'ofrezco' ? 3 : 1)));
+    const id = "viaje-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+
+    const nuevoViaje = {
+      id,
+      tipo,
+      nombre,
+      whatsapp: whatsappRaw,
+      barrioSalida: String(v.barrioSalida || 'Loma Verde').trim(),
+      origen,
+      destino,
+      rutaDetalle: String(v.rutaDetalle || '').trim(),
+      frecuencia,
+      fecha: frecuencia === 'puntual' ? String(v.fecha || '').trim() : '',
+      diasRecurrentes: Array.isArray(v.diasRecurrentes) ? v.diasRecurrentes.slice(0, 7) : [],
+      horaSalida: String(v.horaSalida || '').trim(),
+      idaYVuelta: Boolean(v.idaYVuelta),
+      horaRegreso: String(v.horaRegreso || '').trim(),
+      lugaresTotales,
+      lugaresDisponibles: lugaresTotales,
+      divisionGastos: String(v.divisionGastos || 'compartir_nafta_peaje').trim(),
+      montoEstimado: String(v.montoEstimado || '').trim(),
+      vehiculo: String(v.vehiculo || '').trim(),
+      preferencias: Array.isArray(v.preferencias) ? v.preferencias.slice(0, 8) : [],
+      notas: String(v.notas || '').trim(),
+      pasajeros: [],
+      estado: 'activo',
+      createdAt: new Date().toISOString()
+    };
+
+    if (firebase.isFirebaseEnabled()) {
+      try {
+        const fdb = firebase.getDb();
+        await fdb.collection('viajes_compartidos').doc(id).set(nuevoViaje);
+        return nuevoViaje;
+      } catch (e) {
+        console.error("Error guardando viaje en Firebase:", e.message);
+      }
+    }
+
+    if (!Array.isArray(this.data.viajesCompartidos)) {
+      this.data.viajesCompartidos = [];
+    }
+    this.data.viajesCompartidos.unshift(nuevoViaje);
+    this.save();
+    return nuevoViaje;
+  }
+
+  async sumarseAViaje(id, pasajeroData) {
+    const nombre = String(pasajeroData.nombre || '').trim();
+    const whatsapp = String(pasajeroData.whatsapp || '').trim();
+    const lugares = Math.max(1, Math.min(4, parseInt(pasajeroData.lugares, 10) || 1));
+    const comentario = String(pasajeroData.comentario || '').trim();
+
+    if (!nombre || !whatsapp) {
+      throw new Error("Ingresá tu nombre y WhatsApp para sumarte al viaje.");
+    }
+
+    const nuevoPasajero = {
+      id: "pax-" + Date.now(),
+      nombre,
+      whatsapp,
+      lugares,
+      comentario,
+      createdAt: new Date().toISOString()
+    };
+
+    const aplicarReserva = (viaje) => {
+      if ((viaje.estado || 'activo') !== 'activo') {
+        throw new Error("Este viaje ya está completo o finalizado.");
+      }
+      const actuales = typeof viaje.lugaresDisponibles === 'number' ? viaje.lugaresDisponibles : (viaje.lugaresTotales || 1);
+      if (viaje.tipo === 'ofrezco' && lugares > actuales) {
+        throw new Error(`Solo quedan ${actuales} lugar(es) disponible(s) en este auto.`);
+      }
+      const nuevosDisponibles = viaje.tipo === 'ofrezco' ? Math.max(0, actuales - lugares) : 0;
+      const pasajeros = Array.isArray(viaje.pasajeros) ? [...viaje.pasajeros, nuevoPasajero] : [nuevoPasajero];
+      const nuevoEstado = nuevosDisponibles === 0 ? 'completo' : 'activo';
+      return {
+        ...viaje,
+        lugaresDisponibles: nuevosDisponibles,
+        pasajeros,
+        estado: nuevoEstado
+      };
+    };
+
+    if (firebase.isFirebaseEnabled()) {
+      try {
+        const fdb = firebase.getDb();
+        const docRef = fdb.collection('viajes_compartidos').doc(id);
+        const doc = await docRef.get();
+        if (!doc.exists) throw new Error("Viaje no encontrado");
+        const updated = aplicarReserva(doc.data());
+        await docRef.set(updated, { merge: true });
+        return updated;
+      } catch (e) {
+        if (e.message && (e.message.includes('disponible') || e.message.includes('completo') || e.message.includes('no encontrado'))) {
+          throw e;
+        }
+        console.error("Error sumándose a viaje en Firebase:", e.message);
+      }
+    }
+
+    const idx = (this.data.viajesCompartidos || []).findIndex(v => v.id === id);
+    if (idx === -1) throw new Error("Viaje no encontrado");
+    const updated = aplicarReserva(this.data.viajesCompartidos[idx]);
+    this.data.viajesCompartidos[idx] = updated;
+    this.save();
+    return updated;
+  }
+
+  async updateEstadoViaje(id, estado) {
+    const permitidos = ['activo', 'completo', 'finalizado'];
+    const nuevoEstado = permitidos.includes(estado) ? estado : 'activo';
+
+    if (firebase.isFirebaseEnabled()) {
+      try {
+        const fdb = firebase.getDb();
+        const docRef = fdb.collection('viajes_compartidos').doc(id);
+        const doc = await docRef.get();
+        if (!doc.exists) throw new Error("Viaje no encontrado");
+        const data = doc.data();
+        const updates = {
+          estado: nuevoEstado,
+          lugaresDisponibles: nuevoEstado === 'activo' && (data.lugaresDisponibles || 0) === 0 ? Math.max(1, data.lugaresTotales || 1) : (nuevoEstado === 'completo' ? 0 : data.lugaresDisponibles)
+        };
+        const updated = { ...data, ...updates };
+        await docRef.set(updated, { merge: true });
+        return updated;
+      } catch (e) {
+        if (e.message === 'Viaje no encontrado') throw e;
+        console.error("Error actualizando estado viaje en Firebase:", e.message);
+      }
+    }
+
+    const idx = (this.data.viajesCompartidos || []).findIndex(v => v.id === id);
+    if (idx === -1) throw new Error("Viaje no encontrado");
+    const data = this.data.viajesCompartidos[idx];
+    const updated = {
+      ...data,
+      estado: nuevoEstado,
+      lugaresDisponibles: nuevoEstado === 'activo' && (data.lugaresDisponibles || 0) === 0 ? Math.max(1, data.lugaresTotales || 1) : (nuevoEstado === 'completo' ? 0 : data.lugaresDisponibles)
+    };
+    this.data.viajesCompartidos[idx] = updated;
+    this.save();
+    return updated;
+  }
+
+  async deleteViajeCompartido(id) {
+    if (firebase.isFirebaseEnabled()) {
+      try {
+        const fdb = firebase.getDb();
+        await fdb.collection('viajes_compartidos').doc(id).delete();
+        return true;
+      } catch (e) {
+        console.error("Error eliminando viaje en Firebase:", e.message);
+      }
+    }
+
+    this.data.viajesCompartidos = (this.data.viajesCompartidos || []).filter(v => v.id !== id);
+    this.save();
+    return true;
+  }
 }
 
 const db = new Database();

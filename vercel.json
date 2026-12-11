@@ -26,6 +26,10 @@
       "destination": "/api/index.js"
     },
     {
+      "source": "/(viajes|viajes-compartidos|carpooling|compartir-auto)",
+      "destination": "/api/index.js"
+    },
+    {
       "source": "/(.*)",
       "has": [
         {

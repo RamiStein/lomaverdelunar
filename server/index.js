@@ -300,6 +300,69 @@ app.delete('/api/admin/mapa/puntos/:id', verifyAdmin, async (req, res) => {
 });
 
 // ==========================================
+// 1.5. RUTAS VIAJES COMPARTIDOS VECINALES (CARPOOLING LOMA VERDE)
+// ==========================================
+
+// Listar viajes compartidos (con filtros opcionales)
+app.get('/api/viajes', async (req, res) => {
+  try {
+    const viajes = await db.getViajesCompartidos(req.query);
+    res.json(viajes);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Publicar un viaje (ofrezco lugar en mi auto o busco viaje)
+app.post('/api/viajes', async (req, res) => {
+  try {
+    const viaje = await db.addViajeCompartido(req.body);
+    res.status(201).json(viaje);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// Sumarse a un viaje compartido y reservar lugares
+app.post('/api/viajes/:id/sumarme', async (req, res) => {
+  try {
+    const updated = await db.sumarseAViaje(req.params.id, req.body);
+    res.json(updated);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// Cambiar estado del viaje (activo / completo / finalizado)
+app.put('/api/viajes/:id/estado', async (req, res) => {
+  try {
+    const updated = await db.updateEstadoViaje(req.params.id, req.body.estado);
+    res.json(updated);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// Eliminar viaje compartido (autor local o admin)
+app.delete('/api/viajes/:id', async (req, res) => {
+  try {
+    await db.deleteViajeCompartido(req.params.id);
+    res.json({ success: true });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+app.delete('/api/admin/viajes/:id', verifyAdmin, async (req, res) => {
+  try {
+    await db.deleteViajeCompartido(req.params.id);
+    res.json({ success: true });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// ==========================================
 // 2. RUTAS MERCADO DE VIRTUDES & TROQUELES
 // ==========================================
 
@@ -1099,6 +1162,10 @@ const handleSsrOg = async (req, res) => {
       ogTitle = "Guía de Reciclaje y Punto Verde • Loma Verde Lunar ♻️";
       ogDesc = "¿Qué se puede tirar y qué no? Guía completa para plástico, cartón, metal y vidrio. Regla de oro limpio y seco y recepción con GIRSU este domingo.";
       ogImage = "https://lomaverdelunar.online/girsu-reciclado.jpg";
+    } else if (req.path === '/viajes' || req.path === '/viajes-compartidos' || req.path === '/carpooling' || req.path === '/compartir-auto') {
+      ogTitle = "Viajes Compartidos Vecinales • Loma Verde ↔ Escobar ↔ Capital 🚗";
+      ogDesc = "Red vecinal de carpooling de Loma Verde: ofrecé lugar en tu auto o sumate a un viaje hacia Capital, Escobar o Pilar y dividí gastos de nafta y peajes.";
+      ogImage = "https://lomaverdelunar.online/loma-verde-callecita-opt.jpg";
     }
 
     const meta = {
@@ -1131,6 +1198,10 @@ app.get('/reciclado', handleSsrOg);
 app.get('/puntoverde', handleSsrOg);
 app.get('/punto-verde', handleSsrOg);
 app.get('/girsu', handleSsrOg);
+app.get('/viajes', handleSsrOg);
+app.get('/viajes-compartidos', handleSsrOg);
+app.get('/carpooling', handleSsrOg);
+app.get('/compartir-auto', handleSsrOg);
 app.get('/og-preview', handleSsrOg);
 
 // Servir archivos estáticos del cliente en producción tradicional

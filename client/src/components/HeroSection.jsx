@@ -176,6 +176,34 @@ export default function HeroSection({ config, noticias, setActiveTab, openTroque
           </div>
         </div>
 
+        {/* BANNER INTERACTIVO: VIAJES COMPARTIDOS VECINALES (CARPOOLING LOMA VERDE) */}
+        <div 
+          onClick={() => setActiveTab('viajes')}
+          className="mb-6 max-w-2xl mx-auto bg-gradient-to-r from-teal-900 via-emerald-950 to-stone-900 text-white p-3.5 sm:p-4 rounded-2xl shadow-lg border-2 border-amber-400/80 cursor-pointer hover:scale-[1.01] transition-transform text-left flex items-center justify-between gap-3 group"
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400/50 text-amber-300 flex items-center justify-center font-black text-lg flex-shrink-0 shadow-xs">
+              🚗
+            </div>
+            <div>
+              <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-black uppercase tracking-wider text-amber-300">
+                <span>Nuevo • Red Vecinal de Carpooling</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
+              </div>
+              <h3 className="font-serif font-black text-sm sm:text-base text-white leading-tight">
+                Viajes Compartidos: Loma Verde ↔ Escobar ↔ Capital
+              </h3>
+              <p className="text-[11px] sm:text-xs text-emerald-100/90 line-clamp-1 font-normal">
+                Ofrecé lugar en tu auto o sumate con un vecino para evitar el colectivo y dividir nafta y peajes.
+              </p>
+            </div>
+          </div>
+          <div className="hidden sm:flex items-center gap-1 bg-amber-400 hover:bg-amber-300 text-stone-950 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors flex-shrink-0 shadow-xs">
+            <span>Ver Viajes</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </div>
+        </div>
+
         {/* BANNER INTERACTIVO: GUÍA DE RECICLAJE Y PUNTO VERDE GIRSU */}
         <div 
           onClick={() => setActiveTab('reciclaje')}

@@ -21,6 +21,7 @@ import EnergiaDelDiaSection from './components/EnergiaDelDiaSection';
 import MuroSocialSection from './components/MuroSocialSection';
 import DiarioLunarSection from './components/DiarioLunarSection';
 import ReciclajeView from './components/ReciclajeView';
+import ViajesCompartidosView from './components/ViajesCompartidosView';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('inicio');
@@ -103,6 +104,18 @@ export default function App() {
         pathname === '/noantena'
       ) {
         setActiveTab('antena');
+        return;
+      }
+
+      // 0.03. Ruta directa para Viajes Compartidos (ej: /viajes, /viajes-compartidos, /carpooling)
+      if (
+        pathname === '/viajes' ||
+        pathname === '/viajes-compartidos' ||
+        pathname === '/viajescompartidos' ||
+        pathname === '/carpooling' ||
+        pathname === '/compartir-auto'
+      ) {
+        setActiveTab('viajes');
         return;
       }
 
@@ -236,6 +249,10 @@ export default function App() {
       if (activeTab === 'mapa') {
         if (window.location.pathname !== '/mapalomaverdelunar') {
           window.history.replaceState(null, '', '/mapalomaverdelunar');
+        }
+      } else if (activeTab === 'viajes') {
+        if (window.location.pathname !== '/viajes') {
+          window.history.replaceState(null, '', '/viajes');
         }
       } else if (activeTab === 'reciclaje') {
         if (window.location.pathname !== '/reciclaje') {
@@ -556,6 +573,18 @@ export default function App() {
           />
         )}
 
+
+        {activeTab === 'viajes' && (
+          <ViajesCompartidosView
+            config={config}
+            isAdmin={isAdmin}
+            adminKey={adminKey}
+            onBackToHome={() => {
+              setActiveTab('inicio');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
 
         {activeTab === 'reciclaje' && (
           <ReciclajeView

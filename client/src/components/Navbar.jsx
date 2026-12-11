@@ -19,7 +19,8 @@ import {
   Sun,
   Palette,
   Newspaper,
-  Recycle
+  Recycle,
+  Car
 } from 'lucide-react';
 
 export default function Navbar({ activeTab, setActiveTab, isAdmin, openLoginModal, openTroquelModal, config }) {
@@ -29,6 +30,7 @@ export default function Navbar({ activeTab, setActiveTab, isAdmin, openLoginModa
   const coreNavItems = [
     { id: 'inicio', label: 'Inicio', icon: Sparkles },
     { id: 'diario', label: 'Diario Lunar 📰', icon: Newspaper, highlight: true },
+    { id: 'viajes', label: 'Viajes 🚗', icon: Car, highlight: true },
     { id: 'reciclaje', label: 'Reciclaje ♻️', icon: Recycle, highlight: true },
     { id: 'muro', label: 'Muro Cósmico 🎨', icon: Palette, highlight: true },
     { id: 'energia', label: 'Energía de Hoy ✨', icon: Sun, highlight: true },
